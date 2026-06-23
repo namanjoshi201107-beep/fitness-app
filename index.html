@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>PeakTeen Fitness</title>
+
+<!-- PWA: installable + offline -->
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#159a55" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+<link rel="icon" href="data:," />
+
+<!-- iOS home-screen app support -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PeakTeen" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+<!-- Tailwind (CDN, dark mode via class) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50:'#f0fdf6',100:'#dafbe8',200:'#b8f5d0',300:'#86ebb0',
+            400:'#4ed98a',500:'#22c06a',600:'#159a55',700:'#127a46',
+            800:'#13603a',900:'#114f31'
+          },
+          accent: { 500:'#6366f1', 600:'#4f46e5' }
+        },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+      }
+    }
+  }
+</script>
+
+<!-- React + Babel -->
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- Chart.js for progress charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+<style>
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #9ca3af; border-radius: 3px; }
+  .scale-tap:active { transform: scale(0.97); }
+
+  /* --- Stick-figure exercise animations (CSS only, no external assets) --- */
+  .exa-stage { width: 160px; height: 140px; position: relative; margin: 0 auto; }
+  .exa-figure circle, .exa-figure line { stroke: currentColor; fill: none; stroke-width: 4; stroke-linecap: round; }
+  .exa-figure .head { fill: currentColor; }
+
+  @keyframes squatMove {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(22px); }
+  }
+  @keyframes squatLegs {
+    0%,100% { d: path('M40,90 L40,130 M80,90 L80,130'); }
+  }
+  .anim-squat .exa-body { animation: squatMove 1.6s ease-in-out infinite; transform-origin: center; }
+
+  @keyframes pushupMove {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(10px) rotate(-2deg); }
+  }
+  .anim-pushup .exa-body { animation: pushupMove 1.4s ease-in-out infinite; transform-origin: 60px 90px; }
+
+  @keyframes curlMove {
+    0%,100% { transform: rotate(0deg); }
+    50% { transform: rotate(-70deg); }
+  }
+  .anim-curl .exa-arm { animation: curlMove 1.4s ease-in-out infinite; transform-origin: 75px 65px; }
+
+  @keyframes lungeMove {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(14px); }
+  }
+  .anim-lunge .exa-body { animation: lungeMove 1.6s ease-in-out infinite; transform-origin: center; }
+
+  @keyframes plankMove {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+  }
+  .anim-plank .exa-body { animation: plankMove 2s ease-in-out infinite; }
+
+  @keyframes pullupMove {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+  .anim-pullup .exa-body { animation: pullupMove 1.6s ease-in-out infinite; }
+
+  @keyframes jumpingjackMove {
+    0%,100% { transform: scaleX(1); }
+    50% { transform: scaleX(1.35); }
+  }
+  .anim-jumpingjack .exa-body { animation: jumpingjackMove 1s ease-in-out infinite; transform-origin: 60px 70px; }
+
+  .fade-in { animation: fadeIn .25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+
+<div id="root"></div>
+
+<!-- Data -->
+<script type="text/babel" data-presets="react" src="./js/data/exercises.js"></script>
+<script type="text/babel" data-presets="react" src="./js/data/foods.js"></script>
+<script type="text/babel" data-presets="react" src="./js/data/knowledgeBase.js"></script>
+
+<!-- Logic -->
+<script type="text/babel" data-presets="react" src="./js/logic/storage.js"></script>
+<script type="text/babel" data-presets="react" src="./js/logic/planGenerator.js"></script>
+<script type="text/babel" data-presets="react" src="./js/logic/gamification.js"></script>
+
+<!-- Shared UI -->
+<script type="text/babel" data-presets="react" src="./js/components/UI.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/ExerciseAnimation.js"></script>
+
+<!-- Feature components -->
+<script type="text/babel" data-presets="react" src="./js/components/Onboarding.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/Dashboard.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/WorkoutPlan.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/ExerciseLibrary.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/DietPlan.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/Tracking.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/FoodScanner.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/Progress.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/AICoach.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/FormCheck.js"></script>
+<script type="text/babel" data-presets="react" src="./js/components/ProfileSettings.js"></script>
+
+<!-- App shell -->
+<script type="text/babel" data-presets="react" src="./js/app.js"></script>
+
+<!-- Register the service worker (skips on file:// where it isn't supported) -->
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('Service worker registration failed:', err);
+      });
+    });
+  }
+</script>
+</body>
+</html>
